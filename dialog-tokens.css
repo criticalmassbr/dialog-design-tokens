@@ -107,13 +107,28 @@
   --motion-slow: 600ms;  /* entrada e revelação ao rolar */
   --ease-standard: cubic-bezier(.4, 0, .2, 1); /* mudança de estado */
   --ease-out: cubic-bezier(.2, .8, .2, 1);     /* algo que entra */
-  --space-32: 32px;                  /* entra na escala em 24/11 (Espaçamento v2): o vão de seção */
-  --space-section: var(--space-32);  /* seção → seção (desktop) */
+  --space-32: 32px;                  /* entra na escala em 24/11 (Espaçamento v2) */
+  --space-section: var(--space-x6);  /* seção → seção: 24 em tudo (0.5.0, decisão de 27/11; era 32 na 0.4.2) */
   --space-section-mobile: var(--space-x6); /* seção → seção no celular: 24 */
   --space-page-header: var(--space-x6); /* cabeçalho → abas ou conteúdo, e abas → conteúdo (desktop); celular 16 */
   --space-crumb: var(--space-x2);    /* breadcrumb → título */
   --space-notice: var(--space-x4);   /* aviso → o que ele comenta (celular 12) */
   --space-row: var(--space-x3);      /* vertical de linha de lista/tabela */
+
+  /* espaço por papel, versão por nome (0.5.0, decisão de 27/11). O mesmo valor dos --space-*, com o nome do que
+     o espaço separa, para o componente dizer o papel e não o número. Do Admin (admin.css) e do colaborador. */
+  --esp-titulo-apoio: var(--space-x1); /* título → subtítulo */
+  --esp-irmas: var(--space-x2);        /* peças lado a lado */
+  --esp-rotulo-campo: var(--space-x2); /* rótulo → campo */
+  --esp-blocos: var(--space-x3);       /* entre blocos; linha de lista */
+  --esp-card: var(--space-x4);         /* respiro do card (desktop usa --space-card, 20) */
+  --esp-campos: var(--space-x4);       /* entre campos de formulário */
+  --esp-tela: var(--space-x4);         /* margem da tela no celular */
+  --esp-secoes: var(--space-x6);       /* entre seções: 24 em tudo */
+
+  /* barras (0.5.0, decisão de 27/11): duas alturas, pelo papel */
+  --barra-lista: 8px;      /* progresso de um item numa linha ou card */
+  --barra-progresso: 12px; /* destaque: card de resumo do dia */
 
   /* ---- sombras (primitivos) ----
      0.4.0: componente NÃO usa x1–x4 direto; usa os papéis de elevação abaixo. */
@@ -160,4 +175,7 @@
      nada pular ao navegar. Formulários e leitura se limitam por dentro. */
   --page-max: 1680px;
   --content-max: 880px;
+  /* 0.5.0 (decisão de 27/11): a capa (imagem) dos cards com imagem é uma faixa de 140, para título e progresso
+     subirem para a primeira tela (era 16:9, de 229 a 266). */
+  --capa-card: 140px;
 }

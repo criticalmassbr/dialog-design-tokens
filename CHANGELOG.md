@@ -3,6 +3,25 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) ·
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] — 2026-11-30
+
+Regras de 27/11 (Victor), já aplicadas no Admin e no app do colaborador; a página "Design System · regras de layout e
+componentes" no Confluence (espaço Produto) é a referência.
+
+### Alterado
+- `--space-section` volta de 32 para **24** (`--space-x6`): 24 entre seções em tudo, desktop e celular. O 32 da 0.4.2
+  valeu no Revisar e na home de Jornadas do Admin e saiu em 27/11. `--space-32` continua na escala.
+
+### Adicionado
+- Espaço por papel, por nome: `--esp-titulo-apoio` (4), `--esp-irmas` (8), `--esp-rotulo-campo` (8), `--esp-blocos` (12),
+  `--esp-card` (16), `--esp-campos` (16), `--esp-tela` (16) e `--esp-secoes` (24). Mesmos valores dos `--space-*`; o nome
+  diz o que o espaço separa.
+- Barras: `--barra-lista` (8, progresso de item em linha ou card) e `--barra-progresso` (12, o card de resumo do dia).
+- `--capa-card` (140): a faixa de imagem dos cards com capa.
+
+### Fica para a próxima
+- `--ai-tone` e `--ai-tone-subtle` (obsoletos desde a 0.4.4) ainda não saíram: o catálogo do Admin os referencia.
+
 ## [0.4.4] — 2026-11-24
 
 ### Adicionado
