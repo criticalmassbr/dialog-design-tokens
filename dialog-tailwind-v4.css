@@ -82,6 +82,13 @@
   --color-step-auto: var(--step-auto);
   --color-step-estrutura: var(--step-estrutura);
   --color-info: var(--info);
+  /* texto forte dos tons (0.5.2): text-success-strong, text-warning-strong… */
+  --color-success-strong: var(--success-strong);
+  --color-warning-strong: var(--warning-strong);
+  --color-info-strong: var(--info-strong);
+  --color-danger-strong: var(--danger-strong);
+  /* véu atrás do modal (0.5.2): bg-overlay */
+  --color-overlay: var(--overlay);
   --color-neutral-tone: var(--neutral-tone);
   --color-neutral-subtle: var(--neutral-subtle);
   /* IA (0.5.1): a cor do Assist; substitui text-ai-tone / bg-ai-tone-subtle */

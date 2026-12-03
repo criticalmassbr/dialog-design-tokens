@@ -59,6 +59,10 @@
   --warning: #CA8A04; --warning-foreground: #030712; --warning-subtle: #FEFCE8;
   --info:    #2563EB; --info-foreground:    #FFFFFF; --info-subtle:    #EFF6FF;
   --danger:  #DC2626; --danger-foreground:  #FFFFFF; --danger-subtle:  #FEF2F2;
+  /* texto forte dos tons (0.5.2, decisão de 03/12): o tom puro serve para ícone e fundo; texto pequeno sobre o fundo
+     claro do próprio tom usa a versão escura, que passa no contraste de leitura (AA). Mesmo papel do content-*-strong
+     do dialog-ui. */
+  --success-strong: #15803D; --warning-strong: #A16207; --info-strong: #1D4ED8; --danger-strong: #B91C1C;
   /* 0.4.1: os seis tons de alerta (decisão de 24/11). Neutro = limite do sistema; IA = conteúdo gerado ou sugerido.
      Alerta nunca usa --primary: o tema do cliente não pode mudar o significado. Texto e título do alerta saem
      do próprio tom escurecido (color-mix com preto), sem token extra. */
@@ -151,6 +155,8 @@
   --shadow-hover: 0 4px 16px color-mix(in srgb, var(--primary) 12%, transparent);
   --border-hover: color-mix(in srgb, var(--primary) 55%, var(--border));
   --shadow-overlay: var(--shadow-x3);
+  /* véu (0.5.2): o fundo escurecido atrás do modal. O mesmo do Admin e do colaborador (preto a 10%) */
+  --overlay: rgb(0 0 0 / 0.1);
 
   /* ---- contornos (0.4.0) ----
      Sempre com border, nunca box-shadow inset: no zoom cada mecanismo
@@ -167,13 +173,17 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
 
-  /* escala tipográfica (responsiva no consumo; aqui os valores de desktop) */
-  --text-title: 2rem;      --text-title-line: 2.5rem;  --text-title-tracking: -0.0625rem;
-  --text-heading: 1.25rem; --text-heading-line: 2rem;
-  --text-body: 1rem;       --text-body-line: 1.5rem;
-  --text-small: 0.875rem;  --text-small-line: 1.25rem;
-  --text-caption: 0.75rem; --text-caption-line: 1rem;
-  --text-card-title: 1rem;  /* 0.4.0: título de card e seção = 16/600 em todo produto */
+  /* escala tipográfica (responsiva no consumo; aqui os valores de desktop)
+     0.5.2 (decisão de 03/12): escala de fonte para acessibilidade, a do dialog-ui. O texto diminui ou aumenta 2px com
+     data-font-scale="decrease" | "increase" NO <html>; layout, ícones e espaços não mudam. Só acompanha quem usa
+     estes tokens (ou text-title, text-body… da ponte); tamanho cravado em px fica de fora. */
+  --font-scale: 0px;
+  --text-title: calc(2rem + var(--font-scale));      --text-title-line: 2.5rem;  --text-title-tracking: -0.0625rem;
+  --text-heading: calc(1.25rem + var(--font-scale)); --text-heading-line: 2rem;
+  --text-body: calc(1rem + var(--font-scale));       --text-body-line: 1.5rem;
+  --text-small: calc(0.875rem + var(--font-scale));  --text-small-line: 1.25rem;
+  --text-caption: calc(0.75rem + var(--font-scale)); --text-caption-line: 1rem;
+  --text-card-title: calc(1rem + var(--font-scale));  /* 0.4.0: título de card e seção = 16/600 em todo produto */
 
   /* escala de apresentação (0.5.1, prancha "DS · Site · Lote 1 v2" de 24/11): SÓ fora do produto (site do DS,
      página de entrada, apresentação). Dentro do produto o maior texto é o --text-title (32). */
@@ -190,3 +200,7 @@
      subirem para a primeira tela (era 16:9, de 229 a 266). */
   --capa-card: 140px;
 }
+
+/* escala de fonte (0.5.2): vai no <html>, onde os tokens vivem. Depois do :root, para vencer com a mesma força */
+[data-font-scale="decrease"] { --font-scale: -2px; }
+[data-font-scale="increase"] { --font-scale: 2px; }

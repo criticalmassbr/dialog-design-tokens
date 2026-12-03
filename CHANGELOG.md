@@ -3,6 +3,24 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) ·
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.2] — 2026-12-03
+
+Decisões do Victor em 03/12 sobre a paridade com o dialog-ui (TECH-3901). Nenhum valor visível mudou.
+
+### Adicionado
+- Texto forte dos tons: `--success-strong` (#15803D), `--warning-strong` (#A16207), `--info-strong` (#1D4ED8) e
+  `--danger-strong` (#B91C1C). O tom puro serve para ícone e fundo; texto pequeno sobre o fundo claro do tom usa a
+  versão forte, que passa AA. Ponte: `text-success-strong` e os outros três. É o `content-*-strong` do dialog-ui.
+- Escala de fonte para acessibilidade, a do dialog-ui: `--font-scale` (0) e `data-font-scale="decrease"` (-2px) ou
+  `"increase"` (+2px) no `<html>`. Os tokens de texto (`--text-title`, `--text-heading`, `--text-body`, `--text-small`,
+  `--text-caption`, `--text-card-title`) passam a somar a escala; com 0 o valor é o mesmo de antes. Layout, ícones,
+  espaços e a escala de apresentação não mudam.
+- Véu atrás do modal: `--overlay` (preto a 10%, o do Admin e do colaborador). Ponte: `bg-overlay`.
+
+### Decidido sem token
+- Borda forte (`border-stronger` #9CA3AF do dialog-ui, no checkbox): o Admin usa a borda normal (`--border`) no
+  checkbox e no radio, então o dialog-ui passa a usar `--border` e o pacote não ganha token novo.
+
 ## [0.5.1] — 2026-12-03
 
 O que ficou de fora da 0.5.0. Prepara a paridade com o dialog-ui (TECH-3901): o dialog-ui está em Tailwind v4, então
