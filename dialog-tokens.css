@@ -65,8 +65,13 @@
   --neutral-tone: #4B5563; --neutral-tone-foreground: #FFFFFF; --neutral-subtle: #F3F4F6;
   /* tipo de step do construtor de Jornadas (camada 2 das cores: só no construtor, nunca para status) */
   --step-visualizar: #2563EB; --step-fazer: #EA580C; --step-receber: #7C3AED; --step-auto: #0D9488; --step-estrutura: #4B5563;
-  /* --ai-tone: OBSOLETO desde 24/11 (a IA segue a cor do Assist, --ai no Admin). Mantido só por compatibilidade */
-  --ai-tone: #7C3AED;      --ai-tone-foreground: #FFFFFF;      --ai-tone-subtle: #F5F3FF;
+  /* IA (0.5.1, decisão de 24/11): conteúdo gerado ou sugerido pela IA segue a cor do Assist, que é a primária do
+     produto. Substitui o --ai-tone roxo (0.4.1), que saiu. Como o --primary-hover: declare a marca no mesmo elemento
+     onde os tokens vivem, senão a IA herda a primária padrão. */
+  --ai: var(--primary);
+  --ai-hover: var(--primary-hover);
+  --ai-subtle: var(--primary-subtle);
+  --ai-glow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent); /* anel do campo da IA em foco */
 
   /* ---- rampa neutra (Tailwind Gray) ---- */
   --neutral-50:#F9FAFB;  --neutral-100:#F3F4F6; --neutral-200:#E5E7EB;
@@ -169,6 +174,12 @@
   --text-small: 0.875rem;  --text-small-line: 1.25rem;
   --text-caption: 0.75rem; --text-caption-line: 1rem;
   --text-card-title: 1rem;  /* 0.4.0: título de card e seção = 16/600 em todo produto */
+
+  /* escala de apresentação (0.5.1, prancha "DS · Site · Lote 1 v2" de 24/11): SÓ fora do produto (site do DS,
+     página de entrada, apresentação). Dentro do produto o maior texto é o --text-title (32). */
+  --text-display-lg: 48px;  /* abertura de página de apresentação */
+  --text-display-md: 32px;  /* título de seção de apresentação */
+  --text-display-sm: 22px;  /* título de bloco de apresentação */
 
   /* ---- layout (0.3.0) ----
      Largura única de página: todo módulo usa a mesma moldura, centralizada, para

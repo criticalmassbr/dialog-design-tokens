@@ -3,6 +3,34 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) ·
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.5.1] — 2026-12-03
+
+O que ficou de fora da 0.5.0. Prepara a paridade com o dialog-ui (TECH-3901): o dialog-ui está em Tailwind v4, então
+a ponte passa a expor tudo o que o componente precisa por papel. Nenhum valor visível mudou.
+
+### Adicionado
+- IA na cor do Assist: `--ai`, `--ai-hover`, `--ai-subtle` (a primária do produto) e `--ai-glow` (anel do campo da IA
+  em foco). Antes viviam só no `globals.css` do Admin; agora são do DS. Como o `--primary-hover`, seguem a marca
+  declarada no mesmo elemento dos tokens.
+- Escala de apresentação: `--text-display-lg` (48), `--text-display-md` (32) e `--text-display-sm` (22). Só fora do
+  produto (site do DS, página de entrada, apresentação); dentro do produto o maior texto segue `--text-title` (32).
+- Ponte Tailwind v4:
+  - cores da IA: `text-ai`, `bg-ai-subtle`, `hover:bg-ai-hover`;
+  - pesos: `font-regular` (e `font-normal`), `font-medium`, `font-semibold`, todos lendo o DS;
+  - escala: `text-title`, `text-heading`, `text-body`, `text-small`, `text-caption` (já com a altura de linha do DS),
+    `text-card-title` e `text-display-*`;
+  - espaço por papel: `gap-secoes`, `p-card` (`p-card-mobile`), `gap-blocos`, `gap-irmas`, `mt-titulo-apoio`,
+    `gap-rotulo-campo`, `gap-campos`, `px-tela`, `mb-page-header`;
+  - alturas por papel: `h-control-sm` (32), `h-control-md` (36), `h-control-lg` (40), `h-barra-lista`,
+    `h-barra-progresso`, `h-capa-card`;
+  - larguras: `max-w-page` (1680) e `max-w-content` (880);
+  - movimento: `ease-standard` e `ease-out` (a do DS substitui a do Tailwind); duração por
+    `duration-(--motion-fast|base|slow)`.
+
+### Removido
+- `--ai-tone`, `--ai-tone-foreground`, `--ai-tone-subtle` e os utilitários `text-ai-tone` / `bg-ai-tone-subtle`
+  (obsoletos desde a 0.4.4). Nenhum consumidor usava em tela; o catálogo do Admin trocou a referência para `--ai`.
+
 ## [0.5.0] — 2026-11-30
 
 Regras de 27/11 (Victor), já aplicadas no Admin e no app do colaborador; a página "Design System · regras de layout e

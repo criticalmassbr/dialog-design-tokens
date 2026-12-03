@@ -24,6 +24,28 @@
 @theme inline {
   /* tipografia */
   --font-sans: var(--font-sans);
+  /* pesos (0.5.1): só 400, 500 e 600; o DS não usa 700 (font-bold continua existindo no Tailwind, não use) */
+  --font-weight-normal: var(--font-weight-regular);
+  --font-weight-regular: var(--font-weight-regular);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  /* escala (0.5.1): text-title, text-heading… já com a altura de linha do DS */
+  --text-title: var(--text-title);
+  --text-title--line-height: var(--text-title-line);
+  --text-title--letter-spacing: var(--text-title-tracking);
+  --text-heading: var(--text-heading);
+  --text-heading--line-height: var(--text-heading-line);
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--text-body-line);
+  --text-small: var(--text-small);
+  --text-small--line-height: var(--text-small-line);
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: var(--text-caption-line);
+  --text-card-title: var(--text-card-title);
+  /* apresentação: só fora do produto */
+  --text-display-lg: var(--text-display-lg);
+  --text-display-md: var(--text-display-md);
+  --text-display-sm: var(--text-display-sm);
 
   /* superfícies e texto */
   --color-background: var(--background);
@@ -62,8 +84,10 @@
   --color-info: var(--info);
   --color-neutral-tone: var(--neutral-tone);
   --color-neutral-subtle: var(--neutral-subtle);
-  --color-ai-tone: var(--ai-tone);
-  --color-ai-tone-subtle: var(--ai-tone-subtle);
+  /* IA (0.5.1): a cor do Assist; substitui text-ai-tone / bg-ai-tone-subtle */
+  --color-ai: var(--ai);
+  --color-ai-hover: var(--ai-hover);
+  --color-ai-subtle: var(--ai-subtle);
 
   /* rampa neutra */
   --color-neutral-50: var(--neutral-50);
@@ -89,6 +113,33 @@
   --radius-card: var(--radius-card);
   --radius-panel: var(--radius-panel);
   --radius-pill: var(--radius-pill);
+
+  /* espaço por papel (0.5.1): gap-secoes, p-card, mt-titulo-apoio… O nome diz o que o espaço separa */
+  --spacing-titulo-apoio: var(--esp-titulo-apoio);
+  --spacing-irmas: var(--esp-irmas);
+  --spacing-rotulo-campo: var(--esp-rotulo-campo);
+  --spacing-blocos: var(--esp-blocos);
+  --spacing-card: var(--space-card);           /* 20 no desktop; no celular use p-card-mobile (16) */
+  --spacing-card-mobile: var(--space-card-mobile);
+  --spacing-campos: var(--esp-campos);
+  --spacing-tela: var(--esp-tela);
+  --spacing-secoes: var(--esp-secoes);
+  --spacing-page-header: var(--space-page-header);
+  /* alturas por papel: h-control-sm (32), h-control-md (36), h-control-lg (40), h-barra-lista, h-capa-card */
+  --spacing-control-sm: var(--control-sm);
+  --spacing-control-md: var(--control-md);
+  --spacing-control-lg: var(--control-lg);
+  --spacing-barra-lista: var(--barra-lista);
+  --spacing-barra-progresso: var(--barra-progresso);
+  --spacing-capa-card: var(--capa-card);
+  /* larguras de página: max-w-page (1680), max-w-content (880) */
+  --container-page: var(--page-max);
+  --container-content: var(--content-max);
+
+  /* movimento (0.5.1): ease-standard, ease-out (a do DS substitui a do Tailwind). Duração não é tema no Tailwind:
+     use duration-(--motion-fast), duration-(--motion-base), duration-(--motion-slow) */
+  --ease-standard: var(--ease-standard);
+  --ease-out: var(--ease-out);
 
   /* sombras */
   --shadow-x1: var(--shadow-x1);
