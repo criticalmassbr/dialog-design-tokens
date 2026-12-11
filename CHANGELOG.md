@@ -3,6 +3,19 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) ·
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] — 2026-12-11
+
+Grade A (decisão do Victor em 08/12): a página passa a ter colunas, e o card ganha mais espaço interno.
+
+### Adicionado
+- Grade: `--grid-cols` (4 no celular, 8 a partir de 768, 12 a partir de 1280) e `--grid-gutter` (16 no celular, 24 a
+  partir de 768). Todo bloco começa e termina numa coluna. Ponte: `gap-grade`.
+- Pontos de página: `--bp-sm` (640), `--bp-md` (768) e `--bp-lg` (1280).
+- Card de destaque: `--space-card-destaque` (32), para a Leitura da IA. Ponte: `p-card-destaque`.
+
+### Mudado
+- `--space-card` passa de 20 para 24 no desktop. No celular continua 16 (`--space-card-mobile`).
+
 ## [0.5.2] — 2026-12-03
 
 Decisões do Victor em 03/12 sobre a paridade com o dialog-ui (TECH-3901). Nenhum valor visível mudou.

@@ -126,8 +126,10 @@
   --spacing-irmas: var(--esp-irmas);
   --spacing-rotulo-campo: var(--esp-rotulo-campo);
   --spacing-blocos: var(--esp-blocos);
-  --spacing-card: var(--space-card);           /* 20 no desktop; no celular use p-card-mobile (16) */
+  --spacing-card: var(--space-card);           /* 24 no desktop (0.6.0); no celular use p-card-mobile (16) */
   --spacing-card-mobile: var(--space-card-mobile);
+  --spacing-card-destaque: var(--space-card-destaque); /* 0.6.0: card de destaque (Leitura da IA), 32 */
+  --spacing-grade: var(--grid-gutter);         /* 0.6.0: gap-grade, entre colunas: 16 no celular, 24 a partir de 768 */
   --spacing-campos: var(--esp-campos);
   --spacing-tela: var(--esp-tela);
   --spacing-secoes: var(--esp-secoes);

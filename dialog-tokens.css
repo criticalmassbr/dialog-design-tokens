@@ -108,7 +108,8 @@
   --space-x5:20px; --space-x6:24px; --space-x7:40px; --space-x8:80px;
 
   /* espaço por papel (0.4.0). No celular o x5 (20) não entra: card 16, seção 24. */
-  --space-card: var(--space-x5);     /* respiro interno de card de seção (desktop) */
+  --space-card: var(--space-x6);     /* espaço interno de card (desktop). 0.6.0 (08/12, Grade A): era 20, passa a 24 */
+  --space-card-destaque: var(--space-32); /* card de destaque (Leitura da IA): 32 */
   --space-card-mobile: var(--space-x4);
   /* movimento (24/11): três durações e duas curvas */
   --motion-fast: 150ms;  /* resposta ao toque: hover, foco, cor */
@@ -130,7 +131,7 @@
   --esp-irmas: var(--space-x2);        /* peças lado a lado */
   --esp-rotulo-campo: var(--space-x2); /* rótulo → campo */
   --esp-blocos: var(--space-x3);       /* entre blocos; linha de lista */
-  --esp-card: var(--space-x4);         /* respiro do card (desktop usa --space-card, 20) */
+  --esp-card: var(--space-x4);         /* espaço do card no celular (desktop usa --space-card, 24) */
   --esp-campos: var(--space-x4);       /* entre campos de formulário */
   --esp-tela: var(--space-x4);         /* margem da tela no celular */
   --esp-secoes: var(--space-x6);       /* entre seções: 24 em tudo */
@@ -196,10 +197,23 @@
      nada pular ao navegar. Formulários e leitura se limitam por dentro. */
   --page-max: 1680px;
   --content-max: 880px;
+  /* ---- grade (0.6.0, 08/12, prancha "DS · Grade: hoje x proposta", opção A) ----
+     Colunas na área de conteúdo (à direita do menu, dentro de --page-max). Todo bloco começa e termina numa coluna.
+     Três pontos de página: 640 (celular largo), 768 (menu lateral entra, recolhido) e 1280 (menu aberto, 12 colunas).
+     Base 4 com preferência por 8: entre blocos e dentro de card 8 · 16 · 24 · 32; o 4 e o 12 só dentro das peças. */
+  --grid-cols: 4;
+  --grid-gutter: var(--space-x4);
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1280px;
   /* 0.5.0 (decisão de 27/11): a capa (imagem) dos cards com imagem é uma faixa de 140, para título e progresso
      subirem para a primeira tela (era 16:9, de 229 a 266). */
   --capa-card: 140px;
 }
+
+/* a grade muda junto com a página: 4 colunas e 16 entre elas no celular, 8 e 24 a partir de 768, 12 a partir de 1280 */
+@media (min-width: 768px) { :root { --grid-cols: 8; --grid-gutter: var(--space-x6); } }
+@media (min-width: 1280px) { :root { --grid-cols: 12; } }
 
 /* escala de fonte (0.5.2): vai no <html>, onde os tokens vivem. Depois do :root, para vencer com a mesma força */
 [data-font-scale="decrease"] { --font-scale: -2px; }
