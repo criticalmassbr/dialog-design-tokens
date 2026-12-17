@@ -29,18 +29,25 @@
   --font-weight-regular: var(--font-weight-regular);
   --font-weight-medium: var(--font-weight-medium);
   --font-weight-semibold: var(--font-weight-semibold);
-  /* escala (0.5.1): text-title, text-heading… já com a altura de linha do DS */
+  /* escala (0.7.0): text-title, text-heading… com estilo completo (linha, espaçamento e, nos títulos, peso 500) e
+     responsivos: o valor muda a partir de 768 em dialog-tokens.css, sem precisar de md: no projeto */
   --text-title: var(--text-title);
   --text-title--line-height: var(--text-title-line);
   --text-title--letter-spacing: var(--text-title-tracking);
+  --text-title--font-weight: var(--text-title-weight);
   --text-heading: var(--text-heading);
   --text-heading--line-height: var(--text-heading-line);
+  --text-heading--letter-spacing: var(--text-heading-tracking);
+  --text-heading--font-weight: var(--text-heading-weight);
   --text-body: var(--text-body);
   --text-body--line-height: var(--text-body-line);
+  --text-body--letter-spacing: var(--text-body-tracking);
   --text-small: var(--text-small);
   --text-small--line-height: var(--text-small-line);
+  --text-small--letter-spacing: var(--text-small-tracking);
   --text-caption: var(--text-caption);
   --text-caption--line-height: var(--text-caption-line);
+  --text-caption--letter-spacing: var(--text-caption-tracking);
   --text-card-title: var(--text-card-title);
   /* apresentação: só fora do produto */
   --text-display-lg: var(--text-display-lg);
@@ -48,6 +55,7 @@
   --text-display-sm: var(--text-display-sm);
 
   /* superfícies e texto */
+  --color-canvas: var(--canvas);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -59,23 +67,44 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
   --color-primary-subtle: var(--primary-subtle);
+  /* segunda cor da marca (0.7.0): bg-secondary, hover:bg-secondary-hover… */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+  --color-secondary-subtle: var(--secondary-subtle);
 
   /* neutras */
-  --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
   /* bordas e foco */
+  --color-border-subtle: var(--border-subtle);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
   /* status */
-  --color-destructive: var(--destructive);
+  /* 0.7.0: tom, fundo (-subtle) e texto sobre o tom (-foreground) de cada status; bg-danger-hover/-active no
+     botão perigoso cheio. destructive é apelido de danger (shadcn). */
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
   --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-active: var(--danger-active);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-step-visualizar: var(--step-visualizar);
   --color-step-fazer: var(--step-fazer);
   --color-step-receber: var(--step-receber);
@@ -90,11 +119,8 @@
   /* véu atrás do modal (0.5.2): bg-overlay */
   --color-overlay: var(--overlay);
   --color-neutral-tone: var(--neutral-tone);
+  --color-neutral-tone-foreground: var(--neutral-tone-foreground);
   --color-neutral-subtle: var(--neutral-subtle);
-  /* IA (0.5.1): a cor do Assist; substitui text-ai-tone / bg-ai-tone-subtle */
-  --color-ai: var(--ai);
-  --color-ai-hover: var(--ai-hover);
-  --color-ai-subtle: var(--ai-subtle);
 
   /* rampa neutra */
   --color-neutral-50: var(--neutral-50);

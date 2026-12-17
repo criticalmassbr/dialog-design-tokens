@@ -5,20 +5,24 @@ espaçamento, raio e sombra. Todo projeto novo consome daqui. Nenhum projeto
 declara valor de marca por conta própria.
 
 > **Isto não é o Design System inteiro.** Aqui vivem só as foundations (Tier 0).
-> **Componentes não moram aqui** — eles vivem no Storybook, sob responsabilidade
-> da Tech. A divisão de donos é a do handoff: *foundations → Design ·
+> **Componentes não moram aqui** — eles vivem no `dialog-ui` (com o Storybook),
+> sob responsabilidade da Tech. A divisão de donos é a do handoff: *foundations → Design ·
 > componentes → Tech*.
 
 ---
 
 ## Por que este repositório existe
 
-O Storybook do DS foi criado **dentro do projeto Burst** e ainda não é exposto a
-outros consumidores (decisão da Tech, para não versionar durante a fase de
-mudança intensa; o destino futuro é o `dialog-frontend`). Consequência prática:
-**não havia nada consumível**, e o primeiro projeto novo — a LP de Segurança —
-copiou valores na mão. Copiou do Manual da Marca em vez do DS, e ninguém
-percebeu até o deploy.
+O Storybook do DS nasceu **dentro do projeto Burst**, sem ser exposto a outros
+consumidores. Consequência prática: **não havia nada consumível**, e o primeiro
+projeto novo — a LP de Segurança — copiou valores na mão. Copiou do Manual da
+Marca em vez do DS, e ninguém percebeu até o deploy.
+
+Hoje os componentes saíram do Burst: vivem no
+[`dialog-ui`](https://github.com/criticalmassbr/dialog-ui)
+(`@criticalmassbr/dialog-ui`), repositório próprio da Tech, com o Storybook
+dentro dele. Este pacote continua sendo a fonte das foundations, e o
+`dialog-ui` consome os mesmos valores (paridade revisada na TECH-4432).
 
 A primeira versão desta camada nasceu como uma pasta dentro do repositório de
 mocks. Isso resolvia um repositório só. Quando a LP saiu para a Org, a pasta
@@ -111,6 +115,31 @@ E registre o atalho no `package.json`:
 | `dialog-marketing.css` | Extensão de **superfície institucional**: verde escuro de fundo, acento neon e chip sobre escuro. | só LP / institucional |
 | `dialog-tailwind-v4.css` | Ponte que expõe os tokens como utilitários do Tailwind v4. Não define valor nenhum. | projetos em Tailwind v4 |
 
+### Marca do cliente (white-label)
+
+O cliente tem duas cores no cadastro. O projeto declara só essas duas, no mesmo
+elemento onde os tokens vivem (normalmente o `:root`), e o resto é derivado:
+
+```css
+:root {
+  --primary: #1D4ED8;    /* primeira cor do cliente */
+  --secondary: #0D9488;  /* segunda cor do cliente; sem ela, repete a primária */
+}
+```
+
+| Token | Como sai da cor do cliente |
+|---|---|
+| `--primary-hover` / `--secondary-hover` | 86% da cor + branco |
+| `--primary-active` / `--secondary-active` | escurece 20% (80% da cor + preto) |
+| `--primary-subtle` / `--secondary-subtle` | clareia 92% (8% da cor + branco) |
+| `--border-hover` | 55% da primária + `--border` |
+| `--ring` | a própria primária (foco) |
+
+O texto sobre a marca (`--primary-foreground`, `--secondary-foreground`) é branco por
+padrão. Se a cor do cliente for clara (amarelo, verde-limão), o branco perde
+contraste: o projeto declara preto (`#030712`) no lugar, escolhendo pelo contraste
+da cor do cliente. O `dialog-ui` faz essa conta ao montar a marca.
+
 ### Por que existe uma camada de marketing
 
 Não é "outro DS". Aplicamos o DS **puro** sobre a LP de Segurança e medimos: o
@@ -137,7 +166,7 @@ verde primário continua vindo do DS. Números medidos que sustentam a decisão:
    cópia; se editar, o crivo acusa.
 2. **Versão por tag.** Mudança de valor sobe *minor*; correção sem impacto
    visual sobe *patch*. O `CHANGELOG.md` registra o que mudou e por quê.
-3. **Foundations aqui, componentes no Storybook.** Se a dúvida for "isto é
+3. **Foundations aqui, componentes no `dialog-ui`.** Se a dúvida for "isto é
    token ou componente?", token é valor sem forma; componente tem comportamento.
 4. **Dono:** Design (Victor). A Tech consome e propõe por PR.
 
@@ -145,6 +174,7 @@ verde primário continua vindo do DS. Números medidos que sustentam a decisão:
 
 ## O que vem depois
 
-Quando a Tech publicar o pacote do DS com os componentes, este repositório vira
-a camada Tier 0 dele (ou é absorvido por ele). O modelo mental para os projetos
+O pacote de componentes já existe (`dialog-ui`). O próximo passo é ele importar
+este pacote em vez de declarar os valores por conta própria; aí este
+repositório vira a camada Tier 0 dele (ou é absorvido por ele). O modelo mental para os projetos
 não muda: continua sendo `npm i` + `@import`.

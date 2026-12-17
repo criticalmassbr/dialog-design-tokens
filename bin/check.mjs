@@ -44,7 +44,8 @@ const FONTES = ["dialog-tokens.css", "dialog-marketing.css", "dialog-tailwind-v4
  *  As do DS indicam cópia manual em vez de token; as do Manual da Marca
  *  indicam que alguém ancorou na fonte errada (foi o caso da LP). */
 const PROIBIDOS = [
-  "#07751f", "#019420", "#085f1d", "#edfff0",           // marca do DS
+  "#07751f", "#019420", "#085f1d", "#edfff0",           // marca do DS (inclui os fixos antigos)
+  "#2a883e", "#065e19", "#ebf4ed",                      // derivados da marca (hover, active, subtle — 0.7.0)
   "#08b02f", "#05751f", "#02380d", "#045817", "#0aea3e", // Manual da Marca
 ];
 
