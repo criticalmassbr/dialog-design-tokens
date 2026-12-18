@@ -96,8 +96,8 @@
      do próprio tom escurecido (color-mix com preto), sem token extra. */
   --neutral-tone: var(--neutral-600); --neutral-tone-foreground: var(--white); --neutral-subtle: var(--neutral-100);
   /* tipo de step do construtor de Jornadas (camada 2 das cores: só no construtor, nunca para status) */
-  --step-visualizar: var(--blue-600); --step-fazer: var(--orange-600); --step-receber: var(--violet-600);
-  --step-auto: var(--teal-600); --step-estrutura: var(--neutral-600);
+  --step-view: var(--blue-600); --step-action: var(--orange-600); --step-receive: var(--violet-600);
+  --step-auto: var(--teal-600); --step-structure: var(--neutral-600);
   /* IA (0.7.0): conteúdo gerado ou sugerido pela IA segue a cor do Assist, que é a primária. Os --ai* (0.5.1) eram
      só apelidos da primária e saíram: use --primary, --primary-hover e --primary-subtle. */
 
@@ -129,11 +129,11 @@
   --radius-panel: var(--radius-x5);  /* 20 · card de seção, painel */
   --radius-pill: var(--radius-rounded); /* botão, chip, selo */
 
-  /* ---- régua de controles (0.4.0) ----
-     Botão com texto: 32 ou 40, nunca outra altura. Chip nunca maior que o botão. */
-  --control-sm: 32px;  /* botão compacto, filtro/busca de barra, chip, alternador */
-  --control-md: 36px;  /* campo de formulário */
-  --control-lg: 40px;  /* botão principal de página/modal */
+  /* ---- régua de controles (0.7.0: a do dialog-ui) ----
+     Campo e botão padrão na mesma altura, para alinharem lado a lado. Chip nunca maior que o botão. */
+  --control-sm: 32px;  /* botão compacto (dentro de card), filtro/busca de barra, chip, alternador */
+  --control-md: 40px;  /* campo de formulário e botão padrão de página/modal (era 36, só o campo) */
+  --control-lg: 48px;  /* botão grande e alvo de toque no celular (era 40, o botão principal) */
 
   /* ---- espaçamento ----
      nota: 32px existe no primitivo do Figma mas não é exposto no semântico
@@ -143,14 +143,8 @@
 
   /* espaço por papel (0.4.0). No celular o x5 (20) não entra: card 16, seção 24. */
   --space-card: var(--space-x6);     /* espaço interno de card (desktop). 0.6.0 (08/12, Grade A): era 20, passa a 24 */
-  --space-card-destaque: var(--space-32); /* card de destaque (Leitura da IA): 32 */
+  --space-card-featured: var(--space-32); /* card de destaque (Leitura da IA): 32 */
   --space-card-mobile: var(--space-x4);
-  /* movimento (24/11): três durações e duas curvas */
-  --motion-fast: 150ms;  /* resposta ao toque: hover, foco, cor */
-  --motion-base: 280ms;  /* abrir e fechar: menu, folha, modal, sidebar */
-  --motion-slow: 600ms;  /* entrada e revelação ao rolar */
-  --ease-standard: cubic-bezier(.4, 0, .2, 1); /* mudança de estado */
-  --ease-out: cubic-bezier(.2, .8, .2, 1);     /* algo que entra */
   --space-32: 32px;                  /* entra na escala em 24/11 (Espaçamento v2) */
   --space-section: var(--space-x6);  /* seção → seção: 24 em tudo (0.5.0, decisão de 27/11; era 32 na 0.4.2) */
   --space-section-mobile: var(--space-x6); /* seção → seção no celular: 24 */
@@ -159,20 +153,28 @@
   --space-notice: var(--space-x4);   /* aviso → o que ele comenta (celular 12) */
   --space-row: var(--space-x3);      /* vertical de linha de lista/tabela */
 
-  /* espaço por papel, versão por nome (0.5.0, decisão de 27/11). O mesmo valor dos --space-*, com o nome do que
-     o espaço separa, para o componente dizer o papel e não o número. Do Admin (admin.css) e do colaborador. */
-  --esp-titulo-apoio: var(--space-x1); /* título → subtítulo */
-  --esp-irmas: var(--space-x2);        /* peças lado a lado */
-  --esp-rotulo-campo: var(--space-x2); /* rótulo → campo */
-  --esp-blocos: var(--space-x3);       /* entre blocos; linha de lista */
-  --esp-card: var(--space-x4);         /* espaço do card no celular (desktop usa --space-card, 24) */
-  --esp-campos: var(--space-x4);       /* entre campos de formulário */
-  --esp-tela: var(--space-x4);         /* margem da tela no celular */
-  --esp-secoes: var(--space-x6);       /* entre seções: 24 em tudo */
+  /* mais espaço por papel (0.7.0: nomes em inglês; substituem os --esp-* da 0.5.0, que repetiam os --space-*).
+     O nome diz o que o espaço separa, para o componente dizer o papel e não o número. */
+  --space-title-subtitle: var(--space-x1); /* título → subtítulo (era --esp-titulo-apoio) */
+  --space-inline: var(--space-x2);         /* peças lado a lado (era --esp-irmas) */
+  --space-label: var(--space-x2);          /* rótulo → campo (era --esp-rotulo-campo) */
+  --space-stack: var(--space-x3);          /* entre blocos empilhados (era --esp-blocos) */
+  --space-fields: var(--space-x4);         /* entre campos de formulário (era --esp-campos) */
+  --space-page-margin: var(--space-x4);    /* margem da tela no celular (era --esp-tela) */
+  /* --esp-card e --esp-secoes saíram: são --space-card-mobile e --space-section */
 
-  /* barras (0.5.0, decisão de 27/11): duas alturas, pelo papel */
-  --barra-lista: 8px;      /* progresso de um item numa linha ou card */
-  --barra-progresso: 12px; /* destaque: card de resumo do dia */
+  /* ---- movimento (24/11; seção própria na 0.7.0) ----
+     Três durações e três curvas. Com "reduzir movimento" no sistema, as durações zeram (fim do arquivo). */
+  --motion-fast: 150ms;  /* resposta ao toque: hover, foco, cor */
+  --motion-base: 280ms;  /* abrir e fechar: menu, folha, modal, sidebar */
+  --motion-slow: 600ms;  /* entrada e revelação ao rolar */
+  --ease-standard: cubic-bezier(.4, 0, .2, 1);   /* mudança de estado */
+  --ease-enter: cubic-bezier(.2, .8, .2, 1);     /* algo que entra (era --ease-out, que colidia com o do Tailwind) */
+  --ease-spring: cubic-bezier(.34, 1.28, .4, 1); /* passa do ponto e volta: botão flutuante, item que surge (0.7.0) */
+
+  /* barras de progresso (0.5.0, decisão de 27/11): duas alturas, pelo papel */
+  --progress-bar-sm: 8px;  /* progresso de um item numa linha ou card (era --barra-lista) */
+  --progress-bar-lg: 12px; /* destaque: card de resumo do dia (era --barra-progresso) */
 
   /* ---- sombras (primitivos) ----
      0.4.0: componente NÃO usa x1–x4 direto; usa os papéis de elevação abaixo. */
@@ -188,6 +190,9 @@
      hover: o estado é a borda cheia e o tom. */
   --shadow-card: none;
   --shadow-hover: 0 4px 16px color-mix(in srgb, var(--primary) 12%, transparent);
+  /* botão flutuante na cor da marca (0.7.0, a do dialog-ui): segue o cliente; nunca escreva o rgba do verde à mão */
+  --shadow-primary: 0 12px 32px -6px color-mix(in srgb, var(--primary) 55%, transparent),
+    0 2px 6px color-mix(in srgb, var(--primary) 25%, transparent);
   --border-hover: color-mix(in srgb, var(--primary) 55%, var(--border));
   --shadow-overlay: var(--shadow-x3);
   /* véu (0.5.2): o fundo escurecido atrás do modal. O mesmo do Admin e do colaborador (preto a 10%) */
@@ -244,15 +249,21 @@
   --grid-gutter: var(--space-x4);
   --bp-sm: 640px;
   --bp-md: 768px;
-  --bp-lg: 1280px;
+  --bp-xl: 1280px; /* 0.7.0: era --bp-lg; o nome agora bate com o xl: do Tailwind (o lg: do Tailwind é 1024) */
   /* 0.5.0 (decisão de 27/11): a capa (imagem) dos cards com imagem é uma faixa de 140, para título e progresso
      subirem para a primeira tela (era 16:9, de 229 a 266). */
-  --capa-card: 140px;
+  --card-cover: 140px; /* era --capa-card */
 }
 
 /* a grade muda junto com a página: 4 colunas e 16 entre elas no celular, 8 e 24 a partir de 768, 12 a partir de 1280 */
 @media (min-width: 768px) { :root { --grid-cols: 8; --grid-gutter: var(--space-x6); } }
 @media (min-width: 1280px) { :root { --grid-cols: 12; } }
+
+/* movimento reduzido (0.7.0): quem pede menos animação no sistema não vê transição. Vale para todo projeto que usa
+   os --motion-*, sem precisar de motion-reduce: peça por peça. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-base: 0ms; --motion-slow: 0ms; }
+}
 
 /* tipografia de computador (0.7.0): a partir de 768, o mesmo ponto do dialog-ui */
 @media (min-width: 768px) {

@@ -34,6 +34,27 @@ dialog-ui: o cliente informa duas cores e todo o resto é derivado delas.
   para quem usa a ponte do Tailwind e para quem lê as variáveis (MUI). A escala A−/A+ continua por cima.
 - Estilos de texto completos: `--text-*-tracking` em todos (espaçamento do dialog-ui) e `--text-title-weight` /
   `--text-heading-weight` (500). `text-title` e `text-heading` já saem em peso 500, sem `font-medium` à parte.
+- Régua de controles, a do dialog-ui: `--control-md` 36 → 40 (campo e botão padrão na mesma altura) e
+  `--control-lg` 40 → 48 (botão grande e alvo de toque no celular). `--control-sm` segue 32. ⚠️ Quem usava
+  `h-control-lg` para o botão principal de 40 passa a usar `h-control-md`.
+- `--ease-out` → `--ease-enter` (⚠️ quebra): o nome colidia com o `ease-out` do Tailwind, que volta a ser o original.
+  Os tokens de movimento ganham seção própria no arquivo.
+- `--bp-lg` → `--bp-xl` (⚠️ quebra): 1280 é o `xl:` do Tailwind; o nome antigo fazia o `lg` do DS (1280) parecer o
+  `lg:` do Tailwind (1024).
+- Nomes em inglês, no padrão de mercado (⚠️ quebra quem usava os antigos):
+  - espaço por papel: `--esp-titulo-apoio` → `--space-title-subtitle`, `--esp-irmas` → `--space-inline`,
+    `--esp-rotulo-campo` → `--space-label`, `--esp-blocos` → `--space-stack`, `--esp-campos` → `--space-fields`,
+    `--esp-tela` → `--space-page-margin`; `--esp-card` e `--esp-secoes` saem (eram `--space-card-mobile` e
+    `--space-section`); `--space-card-destaque` → `--space-card-featured`;
+  - barras e capa: `--barra-lista` → `--progress-bar-sm`, `--barra-progresso` → `--progress-bar-lg`,
+    `--capa-card` → `--card-cover`;
+  - steps do construtor de Jornadas: `--step-visualizar` → `--step-view`, `--step-fazer` → `--step-action`,
+    `--step-receber` → `--step-receive`, `--step-estrutura` → `--step-structure` (`--step-auto` fica); ponte idem
+    (`bg-step-view`…);
+  - ponte: `gap-secoes` → `gap-section`, `mt-titulo-apoio` → `mt-title-subtitle`, `gap-irmas` → `gap-inline`,
+    `mt-rotulo-campo` → `mt-label`, `gap-blocos` → `gap-stack`, `gap-campos` → `gap-fields`, `px-tela` →
+    `px-page-margin`, `p-card-destaque` → `p-card-featured`, `gap-grade` → `gap-gutter`, `h-barra-*` →
+    `h-progress-bar-*`, `h-capa-card` → `h-card-cover`. Novos: `mt-crumb`, `mt-notice`, `py-row`.
 - Os papéis de superfície, texto e marca passam a apontar para a rampa em vez de repetir o hex: `--background`,
   `--card`, `--popover`, `--primary-foreground`, `--secondary-foreground` → `--white`; `--foreground` e os
   `*-foreground` escuros → `--neutral-950`; `--muted`, `--accent` → `--neutral-100`; `--muted-foreground` →
@@ -47,6 +68,10 @@ dialog-ui: o cliente informa duas cores e todo o resto é derivado delas.
 - Paletas de status e de steps, só com os tons em uso (Tailwind): `--green-50/600/700`, `--yellow-50/600/700`,
   `--blue-50/600/700`, `--red-50/600/700`, `--orange-600`, `--violet-600`, `--teal-600`. Base dos papéis, não use
   direto no componente.
+- `--shadow-primary`: sombra na cor da marca para o botão flutuante (publicar), calculada da primária; segue o
+  cliente. Ponte: `shadow-primary`. Substitui a sombra verde escrita à mão no dialog-ui e nos mocks.
+- Movimento: `--ease-spring` (curva que passa do ponto e volta, a dos mocks), ponte `ease-spring`; e as durações
+  `--motion-*` zeram com `prefers-reduced-motion: reduce` (acessibilidade na base, sem `motion-reduce:` por peça).
 - `--danger-hover` e `--danger-active`: hover e pressionado do botão perigoso **cheio** (confirmação final de algo
   irreversível), com a conta da marca (14% de branco; escurece 20%). Ponte: `hover:bg-danger-hover`,
   `active:bg-danger-active`. O botão perigoso suave (menu, lista) usa `--danger` com opacidade, sem token.

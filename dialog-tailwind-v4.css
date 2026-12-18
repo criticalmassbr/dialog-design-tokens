@@ -105,11 +105,11 @@
   --color-danger-active: var(--danger-active);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --color-step-visualizar: var(--step-visualizar);
-  --color-step-fazer: var(--step-fazer);
-  --color-step-receber: var(--step-receber);
+  --color-step-view: var(--step-view);
+  --color-step-action: var(--step-action);
+  --color-step-receive: var(--step-receive);
   --color-step-auto: var(--step-auto);
-  --color-step-estrutura: var(--step-estrutura);
+  --color-step-structure: var(--step-structure);
   --color-info: var(--info);
   /* texto forte dos tons (0.5.2): text-success-strong, text-warning-strong… */
   --color-success-strong: var(--success-strong);
@@ -147,34 +147,38 @@
   --radius-panel: var(--radius-panel);
   --radius-pill: var(--radius-pill);
 
-  /* espaço por papel (0.5.1): gap-secoes, p-card, mt-titulo-apoio… O nome diz o que o espaço separa */
-  --spacing-titulo-apoio: var(--esp-titulo-apoio);
-  --spacing-irmas: var(--esp-irmas);
-  --spacing-rotulo-campo: var(--esp-rotulo-campo);
-  --spacing-blocos: var(--esp-blocos);
+  /* espaço por papel (0.7.0, nomes em inglês): gap-section, p-card, mt-title-subtitle… O nome diz o que o espaço separa */
+  --spacing-title-subtitle: var(--space-title-subtitle);
+  --spacing-inline: var(--space-inline);
+  --spacing-label: var(--space-label);
+  --spacing-stack: var(--space-stack);
+  --spacing-fields: var(--space-fields);
+  --spacing-page-margin: var(--space-page-margin);
+  --spacing-section: var(--space-section);
+  --spacing-page-header: var(--space-page-header);
+  --spacing-crumb: var(--space-crumb);
+  --spacing-notice: var(--space-notice);
+  --spacing-row: var(--space-row);
   --spacing-card: var(--space-card);           /* 24 no desktop (0.6.0); no celular use p-card-mobile (16) */
   --spacing-card-mobile: var(--space-card-mobile);
-  --spacing-card-destaque: var(--space-card-destaque); /* 0.6.0: card de destaque (Leitura da IA), 32 */
-  --spacing-grade: var(--grid-gutter);         /* 0.6.0: gap-grade, entre colunas: 16 no celular, 24 a partir de 768 */
-  --spacing-campos: var(--esp-campos);
-  --spacing-tela: var(--esp-tela);
-  --spacing-secoes: var(--esp-secoes);
-  --spacing-page-header: var(--space-page-header);
-  /* alturas por papel: h-control-sm (32), h-control-md (36), h-control-lg (40), h-barra-lista, h-capa-card */
+  --spacing-card-featured: var(--space-card-featured); /* card de destaque (Leitura da IA), 32 */
+  --spacing-gutter: var(--grid-gutter);        /* gap-gutter, entre colunas: 16 no celular, 24 a partir de 768 */
+  /* alturas por papel: h-control-sm (32), h-control-md (40), h-control-lg (48), h-progress-bar-sm/-lg, h-card-cover */
   --spacing-control-sm: var(--control-sm);
   --spacing-control-md: var(--control-md);
   --spacing-control-lg: var(--control-lg);
-  --spacing-barra-lista: var(--barra-lista);
-  --spacing-barra-progresso: var(--barra-progresso);
-  --spacing-capa-card: var(--capa-card);
+  --spacing-progress-bar-sm: var(--progress-bar-sm);
+  --spacing-progress-bar-lg: var(--progress-bar-lg);
+  --spacing-card-cover: var(--card-cover);
   /* larguras de página: max-w-page (1680), max-w-content (880) */
   --container-page: var(--page-max);
   --container-content: var(--content-max);
 
-  /* movimento (0.5.1): ease-standard, ease-out (a do DS substitui a do Tailwind). Duração não é tema no Tailwind:
-     use duration-(--motion-fast), duration-(--motion-base), duration-(--motion-slow) */
+  /* movimento (0.7.0): ease-standard, ease-enter, ease-spring. O ease-out é o do Tailwind (o do DS virou ease-enter).
+     Duração não é tema no Tailwind: use duration-(--motion-fast), duration-(--motion-base), duration-(--motion-slow) */
   --ease-standard: var(--ease-standard);
-  --ease-out: var(--ease-out);
+  --ease-enter: var(--ease-enter);
+  --ease-spring: var(--ease-spring);
 
   /* sombras */
   --shadow-x1: var(--shadow-x1);
@@ -183,6 +187,7 @@
   --shadow-x4: var(--shadow-x4);
   --shadow-card: var(--shadow-card);
   --shadow-hover: var(--shadow-hover);
+  --shadow-primary: var(--shadow-primary);
   --shadow-overlay: var(--shadow-overlay);
   --color-divider: var(--divider);
   --color-border-hover: var(--border-hover);
