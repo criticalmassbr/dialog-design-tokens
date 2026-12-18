@@ -16,7 +16,8 @@
    controle e espaço. Componente usa o PAPEL, não o primitivo.
 
    Regra de ouro: componente NUNCA usa hex cravado. Sempre var(--token).
-   Dark mode NÃO está definido no DS — não invente valores aqui.
+   0.7.0 (18/12/2026): temas escuros. Dois, por atributo no <html>: data-tema="escuro" (cinza neutro) e
+   data-tema="preto" (preto de verdade). Os componentes não mudam: só os valores dos papéis. Ver o fim do arquivo.
    ========================================================================== */
 
 :root {
@@ -36,6 +37,8 @@
   --primary-hover: color-mix(in srgb, var(--primary) 86%, white);  /* 0.4.0: derivado da marca (era #019420); cliente white-label não precisa declarar */
   --primary-active: #085F1D;
   --primary-subtle: #EDFFF0;
+  --primary-text: var(--primary);  /* 0.7.0: texto, ícone e contorno na cor da marca. No claro é a própria primária;
+                                     nos temas escuros clareia, porque a marca escura some sobre o preto */
 
   /* ---- superfícies neutras ----
      FALSO-AMIGO do shadcn: "accent" aqui é superfície neutra de hover/seleção,
@@ -109,7 +112,7 @@
 
   /* espaço por papel (0.4.0). No celular o x5 (20) não entra: card 16, seção 24. */
   --space-card: var(--space-x6);     /* espaço interno de card (desktop). 0.6.0 (08/12, Grade A): era 20, passa a 24 */
-  --space-card-destaque: var(--space-32); /* card de destaque (Leitura da IA): 32 */
+  --space-card-destaque: var(--space-card); /* card de destaque (Leitura da IA). 0.7.0: era 32, passa a 24, igual ao banner e ao card */
   --space-card-mobile: var(--space-x4);
   /* movimento (24/11): três durações e duas curvas */
   --motion-fast: 150ms;  /* resposta ao toque: hover, foco, cor */
@@ -218,3 +221,83 @@
 /* escala de fonte (0.5.2): vai no <html>, onde os tokens vivem. Depois do :root, para vencer com a mesma força */
 [data-font-scale="decrease"] { --font-scale: -2px; }
 [data-font-scale="increase"] { --font-scale: 2px; }
+
+/* ============================================================================
+   TEMAS ESCUROS (0.7.0, 18/12/2026, estudo aprovado pelo Victor)
+
+   Dois temas, escolhidos por atributo no <html>:
+     <html data-tema="escuro">  cinza neutro, sem o azul do gray do Tailwind (referência: Linear)
+     <html data-tema="preto">   página em preto puro, card quase preto (referência: Gemini, Google Design)
+   "Sistema" (seguir o aparelho) é decisão do produto: o app lê prefers-color-scheme e põe o atributo.
+
+   Três regras:
+   1. Quem sobe clareia. Página < card < o que flutua. A sombra quase some no escuro; a separação é borda e tom.
+   2. A marca se divide. O fundo do botão continua na cor exata do cliente (--primary). Texto, ícone, contorno e
+      foco usam --primary-text, a primária clareada 60% com branco. Vale para qualquer cliente, sem pedir outra cor.
+   3. Status não muda de sentido. O tom é o mesmo; o fundo vira o tom a 16% sobre o card e o texto forte passa
+      para a versão clara (a 400 do Tailwind), que passa AA sobre esse fundo.
+
+   Componente NUNCA testa o tema. Se uma peça precisa de "if escuro", falta um papel aqui.
+   ========================================================================== */
+
+/* o que vale para os dois temas escuros */
+[data-tema="escuro"], [data-tema="preto"] {
+  color-scheme: dark;
+  --primary-text: color-mix(in srgb, var(--primary) 40%, white);
+  --primary-subtle: color-mix(in srgb, var(--primary) 18%, var(--card));
+  --ring: var(--primary-text);
+  --border-hover: color-mix(in srgb, var(--primary-text) 55%, var(--border));
+  --ai-glow: 0 0 0 3px color-mix(in srgb, var(--primary-text) 22%, transparent);
+
+  --success-subtle: color-mix(in srgb, var(--success) 16%, var(--card));
+  --warning-subtle: color-mix(in srgb, var(--warning) 16%, var(--card));
+  --info-subtle:    color-mix(in srgb, var(--info) 16%, var(--card));
+  --danger-subtle:  color-mix(in srgb, var(--danger) 16%, var(--card));
+  --success-strong: #4ADE80; --warning-strong: #FACC15; --info-strong: #60A5FA; --danger-strong: #F87171;
+  --neutral-tone: var(--neutral-400); --neutral-subtle: var(--muted);
+
+  --shadow-hover: 0 4px 16px rgb(0 0 0 / 0.5);
+  --overlay: rgb(0 0 0 / 0.6);
+}
+
+/* escuro: cinza neutro */
+[data-tema="escuro"] {
+  --background: #0E0F10;  --foreground: #F7F8F8;
+  --card: #151618;        --card-foreground: #F7F8F8;
+  --popover: #1E1F22;     --popover-foreground: #F7F8F8;
+  --secondary: #232427;   --secondary-foreground: #F7F8F8;
+  --muted: #232427;       --muted-foreground: #8A8F98;
+  --accent: #232427;      --accent-foreground: #F7F8F8;
+  --border: #2A2C30;      --input: #34363B;      --divider: #1E1F22;
+
+  --neutral-50:#151618;  --neutral-100:#1E1F22; --neutral-200:#232427;
+  --neutral-300:#34363B; --neutral-400:#5A5D63; --neutral-500:#8A8F98;
+  --neutral-600:#A7ABB2; --neutral-700:#CFD2D6; --neutral-800:#E4E6E8;
+  --neutral-900:#F2F3F4; --neutral-950:#F7F8F8;
+
+  --shadow-x1: 0 4px 6px 0 rgb(0 0 0 / 0.40);
+  --shadow-x2: 0 8px 12px 0 rgb(0 0 0 / 0.45);
+  --shadow-x3: 0 16px 25px 0 rgb(0 0 0 / 0.50);
+  --shadow-x4: 0 32px 50px 0 rgb(0 0 0 / 0.60);
+}
+
+/* preto: página em preto puro */
+[data-tema="preto"] {
+  --background: #000000;  --foreground: #F5F5F5;
+  --card: #0B0B0C;        --card-foreground: #F5F5F5;
+  --popover: #18181A;     --popover-foreground: #F5F5F5;
+  --secondary: #1B1B1E;   --secondary-foreground: #F5F5F5;
+  --muted: #1B1B1E;       --muted-foreground: #86868B;
+  --accent: #1B1B1E;      --accent-foreground: #F5F5F5;
+  --border: #222226;      --input: #2E2E33;      --divider: #161618;
+
+  --neutral-50:#0B0B0C;  --neutral-100:#161618; --neutral-200:#1C1C1F;
+  --neutral-300:#2E2E33; --neutral-400:#55555B; --neutral-500:#86868B;
+  --neutral-600:#A5A5AA; --neutral-700:#C9C9CC; --neutral-800:#E0E0E2;
+  --neutral-900:#EFEFF0; --neutral-950:#F5F5F5;
+
+  --shadow-x1: 0 4px 6px 0 rgb(0 0 0 / 0.60);
+  --shadow-x2: 0 8px 12px 0 rgb(0 0 0 / 0.65);
+  --shadow-x3: 0 16px 25px 0 rgb(0 0 0 / 0.70);
+  --shadow-x4: 0 32px 50px 0 rgb(0 0 0 / 0.80);
+}

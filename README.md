@@ -108,6 +108,7 @@ E registre o atalho no `package.json`:
 | Arquivo | O que é | Quem usa |
 |---|---|---|
 | `dialog-tokens.css` | Foundations de **produto**. A marca é declarada aqui e em nenhum outro lugar. | todos |
+| `dialog-tokens.css` · temas escuros | Desde a 0.7.0: `data-tema="escuro"` ou `data-tema="preto"` no `<html>` troca os valores dos papéis. Nenhum componente muda. | quem oferece tema escuro |
 | `dialog-marketing.css` | Extensão de **superfície institucional**: verde escuro de fundo, acento neon e chip sobre escuro. | só LP / institucional |
 | `dialog-tailwind-v4.css` | Ponte que expõe os tokens como utilitários do Tailwind v4. Não define valor nenhum. | projetos em Tailwind v4 |
 
