@@ -59,6 +59,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
   --color-primary-subtle: var(--primary-subtle);
+  --color-primary-text: var(--primary-text);
 
   /* neutras */
   --color-secondary: var(--secondary);

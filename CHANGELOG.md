@@ -3,6 +3,24 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) ·
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] — 2026-12-18
+
+Temas escuros (estudo aprovado pelo Victor em 18/12). O claro não muda em nada.
+
+### Adicionado
+- Dois temas escuros por atributo no `<html>`: `data-tema="escuro"` (cinza neutro, referência Linear) e
+  `data-tema="preto"` (página em preto puro, referência Gemini). Os dois trocam só os valores dos papéis
+  (superfícies, texto, borda, escala de neutros, sombras, véu, fundo e texto forte dos tons) e ligam
+  `color-scheme: dark`. Componente nenhum muda.
+- `--primary-text`: texto, ícone e contorno na cor da marca. No claro é igual a `--primary`; no escuro é a
+  primária clareada 60% com branco (#9CC8A5 com a marca padrão, 10,8:1 sobre a página), para qualquer cliente.
+  Ponte: `text-primary-text`, `border-primary-text`.
+
+### Decidido
+- A escala de neutros do escuro tem valores próprios e não é o gray do Tailwind: o 900 e o 950 dele puxam para o azul.
+- `--primary` continua igual nos três temas: o fundo do botão é sempre a cor exata do cliente.
+- "Sistema" (seguir o aparelho) é do produto: ele lê `prefers-color-scheme` e põe o atributo.
+
 ## [0.6.0] — 2026-12-11
 
 Grade A (decisão do Victor em 08/12): a página passa a ter colunas, e o card ganha mais espaço interno.
