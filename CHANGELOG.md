@@ -3,6 +3,89 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) ·
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado] — paridade com o dialog-ui (TECH-4432)
+
+Decisões da revisão de paridade com o dialog-ui, categoria por categoria. A marca passa a funcionar como no
+dialog-ui: o cliente informa duas cores e todo o resto é derivado delas.
+
+### Mudado
+- `--primary-active` e `--primary-subtle` deixam de ser fixos e passam a seguir a marca, com a conta do dialog-ui:
+  `--primary-active` escurece 20% (`color-mix` com 80% da marca e preto) e `--primary-subtle` clareia 92%
+  (`color-mix` com 8% da marca e branco). Com o verde Dialog: #065E19 (era #085F1D) e #EBF4ED (era #EDFFF0). Um
+  cliente white-label passa a declarar só `--primary`.
+- `--secondary` deixa de ser o cinza neutro do shadcn e passa a ser a segunda cor da marca do cliente, com a mesma
+  estrutura da primária: `--secondary-foreground`, `--secondary-hover`, `--secondary-active` e `--secondary-subtle`
+  (derivados). Sem cliente, repete a primária. O cinza neutro continua em `--muted` e `--accent`. Ponte:
+  `bg-secondary`, `text-secondary-foreground`, `hover:bg-secondary-hover`, `bg-secondary-active`, `bg-secondary-subtle`.
+- Crivo: os valores derivados da marca (#2A883E, #065E19, #EBF4ED) entram na lista de cores que não podem aparecer
+  cravadas no projeto.
+- `--ring` deixa de ser o verde fixo e passa a apontar para `--primary`: o foco segue o cliente. O papel continua
+  separado para poder mudar sozinho (acessibilidade) sem mexer na marca.
+- `--border` passa de #D1D5DB para `--neutral-200` (#E5E7EB), o valor do dialog-ui e dos mocks: card e painel ficam
+  com a borda mais clara. A borda escura do Admin (0.3.1) continua no campo: `--input` → `--neutral-300`, que também
+  vale para checkbox e radio (decisão da 0.5.x). `--border-hover` acompanha (55% da marca sobre a borda nova).
+  `--divider` → `--neutral-200`.
+- Status: tons, fundos, textos fortes, alerta neutro e steps passam a apontar para as paletas (nenhuma cor muda).
+  `--destructive` vira apelido de `--danger` (o shadcn pede esse nome; o hex não se repete mais).
+- Ponte: ganham utilitário os fundos e textos de status que faltavam: `bg-success-subtle`, `text-success-foreground`
+  (e o mesmo para warning, info e danger), `bg-danger`, `text-destructive-foreground`, `text-neutral-tone-foreground`.
+- Tipografia responsiva, a mesma do dialog-ui (que o PWA já usa): os tokens guardam o valor de celular e trocam a partir
+  de 768 — título 20→32, subtítulo 16→20, corpo 14→16, pequeno 12→14; legenda (12) e título de card (16) fixos. Vale
+  para quem usa a ponte do Tailwind e para quem lê as variáveis (MUI). A escala A−/A+ continua por cima.
+- Estilos de texto completos: `--text-*-tracking` em todos (espaçamento do dialog-ui) e `--text-title-weight` /
+  `--text-heading-weight` (500). `text-title` e `text-heading` já saem em peso 500, sem `font-medium` à parte.
+- Régua de controles, a do dialog-ui: `--control-md` 36 → 40 (campo e botão padrão na mesma altura) e
+  `--control-lg` 40 → 48 (botão grande e alvo de toque no celular). `--control-sm` segue 32. ⚠️ Quem usava
+  `h-control-lg` para o botão principal de 40 passa a usar `h-control-md`.
+- `--ease-out` → `--ease-enter` (⚠️ quebra): o nome colidia com o `ease-out` do Tailwind, que volta a ser o original.
+  Os tokens de movimento ganham seção própria no arquivo.
+- `--bp-lg` → `--bp-xl` (⚠️ quebra): 1280 é o `xl:` do Tailwind; o nome antigo fazia o `lg` do DS (1280) parecer o
+  `lg:` do Tailwind (1024).
+- Nomes em inglês, no padrão de mercado (⚠️ quebra quem usava os antigos):
+  - espaço por papel: `--esp-titulo-apoio` → `--space-title-subtitle`, `--esp-irmas` → `--space-inline`,
+    `--esp-rotulo-campo` → `--space-label`, `--esp-blocos` → `--space-stack`, `--esp-campos` → `--space-fields`,
+    `--esp-tela` → `--space-page-margin`; `--esp-card` e `--esp-secoes` saem (eram `--space-card-mobile` e
+    `--space-section`); `--space-card-destaque` → `--space-card-featured`;
+  - barras e capa: `--barra-lista` → `--progress-bar-sm`, `--barra-progresso` → `--progress-bar-lg`,
+    `--capa-card` → `--card-cover`;
+  - steps do construtor de Jornadas: `--step-visualizar` → `--step-view`, `--step-fazer` → `--step-action`,
+    `--step-receber` → `--step-receive`, `--step-estrutura` → `--step-structure` (`--step-auto` fica); ponte idem
+    (`bg-step-view`…);
+  - ponte: `gap-secoes` → `gap-section`, `mt-titulo-apoio` → `mt-title-subtitle`, `gap-irmas` → `gap-inline`,
+    `mt-rotulo-campo` → `mt-label`, `gap-blocos` → `gap-stack`, `gap-campos` → `gap-fields`, `px-tela` →
+    `px-page-margin`, `p-card-destaque` → `p-card-featured`, `gap-grade` → `gap-gutter`, `h-barra-*` →
+    `h-progress-bar-*`, `h-capa-card` → `h-card-cover`. Novos: `mt-crumb`, `mt-notice`, `py-row`.
+- Os papéis de superfície, texto e marca passam a apontar para a rampa em vez de repetir o hex: `--background`,
+  `--card`, `--popover`, `--primary-foreground`, `--secondary-foreground` → `--white`; `--foreground` e os
+  `*-foreground` escuros → `--neutral-950`; `--muted`, `--accent` → `--neutral-100`; `--muted-foreground` →
+  `--neutral-500`. Nenhuma cor muda.
+- README: o texto sobre a marca (`--primary-foreground`, `--secondary-foreground`) é branco por padrão; com cor de
+  cliente clara, o projeto troca por preto conforme o contraste (o dialog-ui calcula ao montar a marca).
+- README: os componentes e o Storybook saíram do Burst e vivem no `dialog-ui`, repositório próprio da Tech.
+
+### Adicionado
+- `--white` (#FFFFFF), na rampa: base dos papéis brancos.
+- Paletas de status e de steps, só com os tons em uso (Tailwind): `--green-50/600/700`, `--yellow-50/600/700`,
+  `--blue-50/600/700`, `--red-50/600/700`, `--orange-600`, `--violet-600`, `--teal-600`. Base dos papéis, não use
+  direto no componente.
+- `--shadow-primary`: sombra na cor da marca para o botão flutuante (publicar), calculada da primária; segue o
+  cliente. Ponte: `shadow-primary`. Substitui a sombra verde escrita à mão no dialog-ui e nos mocks.
+- Movimento: `--ease-spring` (curva que passa do ponto e volta, a dos mocks), ponte `ease-spring`; e as durações
+  `--motion-*` zeram com `prefers-reduced-motion: reduce` (acessibilidade na base, sem `motion-reduce:` por peça).
+- `--danger-hover` e `--danger-active`: hover e pressionado do botão perigoso **cheio** (confirmação final de algo
+  irreversível), com a conta da marca (14% de branco; escurece 20%). Ponte: `hover:bg-danger-hover`,
+  `active:bg-danger-active`. O botão perigoso suave (menu, lista) usa `--danger` com opacidade, sem token.
+- `--border-subtle` (= `--neutral-100`): borda leve, contorno de avatar e linha discreta. Ponte: `border-border-subtle`.
+  É o `border` #F3F4F6 do dialog-ui e o `border-neutral-100` dos mocks.
+- `--canvas` (= `--neutral-50`): fundo da página, o cinza atrás dos cards. `--background` continua a base branca.
+  Ponte: `bg-canvas`. Substitui o `background` cinza do dialog-ui e o `bg-neutral-50` dos mocks.
+- `--subtle-foreground` (= `--neutral-400`): texto apagado, só para ícone e detalhe decorativo; contraste 2,5:1, não
+  serve para texto de leitura nem placeholder. Ponte: `text-subtle-foreground`. É o `content-subtle` do dialog-ui.
+
+### Removido
+- `--ai`, `--ai-hover`, `--ai-subtle`, `--ai-glow` e os utilitários `text-ai`, `bg-ai-subtle`, `hover:bg-ai-hover`.
+  Eram apelidos da primária: use `--primary`, `--primary-hover` e `--primary-subtle`.
+
 ## [0.6.0] — 2026-12-11
 
 Grade A (decisão do Victor em 08/12): a página passa a ter colunas, e o card ganha mais espaço interno.
