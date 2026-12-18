@@ -112,7 +112,7 @@
 
   /* espaço por papel (0.4.0). No celular o x5 (20) não entra: card 16, seção 24. */
   --space-card: var(--space-x6);     /* espaço interno de card (desktop). 0.6.0 (08/12, Grade A): era 20, passa a 24 */
-  --space-card-destaque: var(--space-32); /* card de destaque (Leitura da IA): 32 */
+  --space-card-destaque: var(--space-card); /* card de destaque (Leitura da IA). 0.7.0: era 32, passa a 24, igual ao banner e ao card */
   --space-card-mobile: var(--space-x4);
   /* movimento (24/11): três durações e duas curvas */
   --motion-fast: 150ms;  /* resposta ao toque: hover, foco, cor */

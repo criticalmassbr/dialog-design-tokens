@@ -16,6 +16,9 @@ Temas escuros (estudo aprovado pelo Victor em 18/12). O claro não muda em nada.
   primária clareada 60% com branco (#9CC8A5 com a marca padrão, 10,8:1 sobre a página), para qualquer cliente.
   Ponte: `text-primary-text`, `border-primary-text`.
 
+### Mudado
+- `--space-card-destaque` (Leitura da IA) passa de 32 para 24, o mesmo espaço do banner e do card (`--space-card`).
+
 ### Decidido
 - A escala de neutros do escuro tem valores próprios e não é o gray do Tailwind: o 900 e o 950 dele puxam para o azul.
 - `--primary` continua igual nos três temas: o fundo do botão é sempre a cor exata do cliente.
