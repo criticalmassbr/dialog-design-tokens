@@ -9,6 +9,8 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 - `--success-track`, `--warning-track`, `--info-track` e `--danger-track`: o trilho (o fundo) de uma barra que fica
   sobre uma superfície tingida do mesmo tom, como o aviso. O cinza do trilho some sobre o tingido. No claro, o tom a
   25% sobre o card; no escuro, a 32%. Ponte: `bg-warning-track` e os outros três.
+- Texto de apoio mais claro nos temas escuros: `--muted-foreground` passa de #8A8F98 para #B4B8BF (escuro) e de
+  #86868B para #AEAEB2 (preto). O claro segue #6B7280.
 - Cor de categoria: `--cat-indigo`, `--cat-rosa`, `--cat-ciano` e `--cat-roxo`, cada um com o `-subtle`. Para as
   categorias fixas de um módulo (as seções do Contexto, por exemplo). Só no ícone e no quadrado claro atrás dele; nunca
   em fundo de card, botão ou status. Forte no ícone e o quadrado a 8%, como os steps de Jornadas; fora das cores que já têm significado.

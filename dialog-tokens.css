@@ -285,7 +285,7 @@
   --card: #151618;        --card-foreground: #F7F8F8;
   --popover: #1E1F22;     --popover-foreground: #F7F8F8;
   --secondary: #232427;   --secondary-foreground: #F7F8F8;
-  --muted: #232427;       --muted-foreground: #8A8F98;
+  --muted: #232427;       --muted-foreground: #B4B8BF;
   --accent: #232427;      --accent-foreground: #F7F8F8;
   --border: #2A2C30;      --input: #34363B;      --divider: #1E1F22;
 
@@ -306,7 +306,7 @@
   --card: #0B0B0C;        --card-foreground: #F5F5F5;
   --popover: #18181A;     --popover-foreground: #F5F5F5;
   --secondary: #1B1B1E;   --secondary-foreground: #F5F5F5;
-  --muted: #1B1B1E;       --muted-foreground: #86868B;
+  --muted: #1B1B1E;       --muted-foreground: #AEAEB2;
   --accent: #1B1B1E;      --accent-foreground: #F5F5F5;
   --border: #222226;      --input: #2E2E33;      --divider: #161618;
 
