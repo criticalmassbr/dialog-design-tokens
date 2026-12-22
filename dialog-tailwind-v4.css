@@ -93,6 +93,11 @@
   --color-warning-track: var(--warning-track);
   --color-info-track: var(--info-track);
   --color-danger-track: var(--danger-track);
+  /* cor de categoria (0.7.1): text-cat-indigo bg-cat-indigo-subtle… só no ícone da categoria */
+  --color-cat-indigo: var(--cat-indigo); --color-cat-indigo-subtle: var(--cat-indigo-subtle);
+  --color-cat-rosa: var(--cat-rosa); --color-cat-rosa-subtle: var(--cat-rosa-subtle);
+  --color-cat-ciano: var(--cat-ciano); --color-cat-ciano-subtle: var(--cat-ciano-subtle);
+  --color-cat-lavanda: var(--cat-lavanda); --color-cat-lavanda-subtle: var(--cat-lavanda-subtle);
   /* véu atrás do modal (0.5.2): bg-overlay */
   --color-overlay: var(--overlay);
   --color-neutral-tone: var(--neutral-tone);
