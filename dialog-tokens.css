@@ -69,13 +69,13 @@
   /* trilho dos tons (0.7.1, decisão de 22/12): o fundo de uma barra que está sobre uma superfície tingida do mesmo
      tom (aviso, sucesso…). O cinza do trilho some sobre o tingido; este é o tom a 25% sobre o card. */
   --success-track: #C5E8D2; --warning-track: #F2E2C0; --info-track: #C9D8FA; --danger-track: #F6C9C9;
-  /* cor de categoria (0.7.1, decisão de 22/12, opção "suave"): as categorias fixas de um módulo (as seções do Contexto,
+  /* cor de categoria (0.7.1, decisão de 22/12: forte no ícone, como os steps de Jornadas): as categorias fixas de um módulo (as seções do Contexto,
      por exemplo). Só no ícone e no quadrado claro atrás dele; nunca em fundo de card, botão ou status. Fora das cores que
      já têm significado (marca, sucesso, aviso, erro). */
-  --cat-indigo: #5F66A8;  --cat-indigo-subtle: #EEEFF6;
-  --cat-rosa: #A85A7F;    --cat-rosa-subtle: #F6EDF1;
-  --cat-ciano: #4A8494;   --cat-ciano-subtle: #EBF3F5;
-  --cat-lavanda: #7E62A6; --cat-lavanda-subtle: #F2EEF7;
+  --cat-indigo: #4F46E5;  --cat-indigo-subtle: #EEF0FF;
+  --cat-rosa: #DB2777;    --cat-rosa-subtle: #FDECF4;
+  --cat-ciano: #0891B2;   --cat-ciano-subtle: #E6F6FA;
+  --cat-roxo: #9333EA;    --cat-roxo-subtle: #F4EBFE;
   /* 0.4.1: os seis tons de alerta (decisão de 24/11). Neutro = limite do sistema; IA = conteúdo gerado ou sugerido.
      Alerta nunca usa --primary: o tema do cliente não pode mudar o significado. Texto e título do alerta saem
      do próprio tom escurecido (color-mix com preto), sem token extra. */
@@ -268,11 +268,11 @@
   --warning-track: color-mix(in srgb, var(--warning) 32%, var(--card));
   --info-track:    color-mix(in srgb, var(--info) 32%, var(--card));
   --danger-track:  color-mix(in srgb, var(--danger) 32%, var(--card));
-  --cat-indigo: #A3A8D6;  --cat-rosa: #D59BB7;  --cat-ciano: #8DBFCB;  --cat-lavanda: #B9A5D6;
+  --cat-indigo: #A5B4FC;  --cat-rosa: #F9A8D4;  --cat-ciano: #67E8F9;  --cat-roxo: #D8B4FE;
   --cat-indigo-subtle: color-mix(in srgb, var(--cat-indigo) 16%, var(--card));
   --cat-rosa-subtle:   color-mix(in srgb, var(--cat-rosa) 16%, var(--card));
   --cat-ciano-subtle:  color-mix(in srgb, var(--cat-ciano) 16%, var(--card));
-  --cat-lavanda-subtle: color-mix(in srgb, var(--cat-lavanda) 16%, var(--card));
+  --cat-roxo-subtle: color-mix(in srgb, var(--cat-roxo) 16%, var(--card));
   --neutral-tone: var(--neutral-400); --neutral-subtle: var(--muted);
 
   --shadow-hover: 0 4px 16px rgb(0 0 0 / 0.5);
