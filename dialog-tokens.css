@@ -66,6 +66,16 @@
      claro do próprio tom usa a versão escura, que passa no contraste de leitura (AA). Mesmo papel do content-*-strong
      do dialog-ui. */
   --success-strong: #15803D; --warning-strong: #A16207; --info-strong: #1D4ED8; --danger-strong: #B91C1C;
+  /* trilho dos tons (0.7.1, decisão de 22/12): o fundo de uma barra que está sobre uma superfície tingida do mesmo
+     tom (aviso, sucesso…). O cinza do trilho some sobre o tingido; este é o tom a 25% sobre o card. */
+  --success-track: #C5E8D2; --warning-track: #F2E2C0; --info-track: #C9D8FA; --danger-track: #F6C9C9;
+  /* cor de categoria (0.7.1, decisão de 22/12: forte no ícone, como os steps de Jornadas): as categorias fixas de um módulo (as seções do Contexto,
+     por exemplo). Só no ícone e no quadrado claro atrás dele; nunca em fundo de card, botão ou status. Fora das cores que
+     já têm significado (marca, sucesso, aviso, erro). */
+  --cat-indigo: #4F46E5;  --cat-indigo-subtle: #EEF0FF;
+  --cat-rosa: #DB2777;    --cat-rosa-subtle: #FDECF4;
+  --cat-ciano: #0891B2;   --cat-ciano-subtle: #E6F6FA;
+  --cat-roxo: #9333EA;    --cat-roxo-subtle: #F4EBFE;
   /* 0.4.1: os seis tons de alerta (decisão de 24/11). Neutro = limite do sistema; IA = conteúdo gerado ou sugerido.
      Alerta nunca usa --primary: o tema do cliente não pode mudar o significado. Texto e título do alerta saem
      do próprio tom escurecido (color-mix com preto), sem token extra. */
@@ -254,6 +264,15 @@
   --info-subtle:    color-mix(in srgb, var(--info) 16%, var(--card));
   --danger-subtle:  color-mix(in srgb, var(--danger) 16%, var(--card));
   --success-strong: #4ADE80; --warning-strong: #FACC15; --info-strong: #60A5FA; --danger-strong: #F87171;
+  --success-track: color-mix(in srgb, var(--success) 32%, var(--card));
+  --warning-track: color-mix(in srgb, var(--warning) 32%, var(--card));
+  --info-track:    color-mix(in srgb, var(--info) 32%, var(--card));
+  --danger-track:  color-mix(in srgb, var(--danger) 32%, var(--card));
+  --cat-indigo: #A5B4FC;  --cat-rosa: #F9A8D4;  --cat-ciano: #67E8F9;  --cat-roxo: #D8B4FE;
+  --cat-indigo-subtle: color-mix(in srgb, var(--cat-indigo) 16%, var(--card));
+  --cat-rosa-subtle:   color-mix(in srgb, var(--cat-rosa) 16%, var(--card));
+  --cat-ciano-subtle:  color-mix(in srgb, var(--cat-ciano) 16%, var(--card));
+  --cat-roxo-subtle: color-mix(in srgb, var(--cat-roxo) 16%, var(--card));
   --neutral-tone: var(--neutral-400); --neutral-subtle: var(--muted);
 
   --shadow-hover: 0 4px 16px rgb(0 0 0 / 0.5);
@@ -266,11 +285,11 @@
   --card: #151618;        --card-foreground: #F7F8F8;
   --popover: #1E1F22;     --popover-foreground: #F7F8F8;
   --secondary: #232427;   --secondary-foreground: #F7F8F8;
-  --muted: #232427;       --muted-foreground: #8A8F98;
+  --muted: #232427;       --muted-foreground: #B4B8BF;
   --accent: #232427;      --accent-foreground: #F7F8F8;
   --border: #2A2C30;      --input: #34363B;      --divider: #1E1F22;
 
-  --neutral-50:#151618;  --neutral-100:#1E1F22; --neutral-200:#232427;
+  --neutral-50:#1B1C1F;  --neutral-100:#1E1F22; --neutral-200:#232427;
   --neutral-300:#34363B; --neutral-400:#5A5D63; --neutral-500:#8A8F98;
   --neutral-600:#A7ABB2; --neutral-700:#CFD2D6; --neutral-800:#E4E6E8;
   --neutral-900:#F2F3F4; --neutral-950:#F7F8F8;
@@ -287,11 +306,11 @@
   --card: #0B0B0C;        --card-foreground: #F5F5F5;
   --popover: #18181A;     --popover-foreground: #F5F5F5;
   --secondary: #1B1B1E;   --secondary-foreground: #F5F5F5;
-  --muted: #1B1B1E;       --muted-foreground: #86868B;
+  --muted: #1B1B1E;       --muted-foreground: #AEAEB2;
   --accent: #1B1B1E;      --accent-foreground: #F5F5F5;
   --border: #222226;      --input: #2E2E33;      --divider: #161618;
 
-  --neutral-50:#0B0B0C;  --neutral-100:#161618; --neutral-200:#1C1C1F;
+  --neutral-50:#121214;  --neutral-100:#161618; --neutral-200:#1C1C1F;
   --neutral-300:#2E2E33; --neutral-400:#55555B; --neutral-500:#86868B;
   --neutral-600:#A5A5AA; --neutral-700:#C9C9CC; --neutral-800:#E0E0E2;
   --neutral-900:#EFEFF0; --neutral-950:#F5F5F5;

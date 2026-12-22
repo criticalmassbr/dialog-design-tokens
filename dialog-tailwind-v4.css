@@ -88,6 +88,16 @@
   --color-warning-strong: var(--warning-strong);
   --color-info-strong: var(--info-strong);
   --color-danger-strong: var(--danger-strong);
+  /* trilho dos tons (0.7.1): bg-warning-track… o fundo da barra sobre uma superfície tingida */
+  --color-success-track: var(--success-track);
+  --color-warning-track: var(--warning-track);
+  --color-info-track: var(--info-track);
+  --color-danger-track: var(--danger-track);
+  /* cor de categoria (0.7.1): text-cat-indigo bg-cat-indigo-subtle… só no ícone da categoria */
+  --color-cat-indigo: var(--cat-indigo); --color-cat-indigo-subtle: var(--cat-indigo-subtle);
+  --color-cat-rosa: var(--cat-rosa); --color-cat-rosa-subtle: var(--cat-rosa-subtle);
+  --color-cat-ciano: var(--cat-ciano); --color-cat-ciano-subtle: var(--cat-ciano-subtle);
+  --color-cat-roxo: var(--cat-roxo); --color-cat-roxo-subtle: var(--cat-roxo-subtle);
   /* véu atrás do modal (0.5.2): bg-overlay */
   --color-overlay: var(--overlay);
   --color-neutral-tone: var(--neutral-tone);

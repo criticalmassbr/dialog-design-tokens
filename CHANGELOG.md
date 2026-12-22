@@ -3,6 +3,22 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) ·
 Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.7.1] — 2026-12-22
+
+### Adicionado
+- `--success-track`, `--warning-track`, `--info-track` e `--danger-track`: o trilho (o fundo) de uma barra que fica
+  sobre uma superfície tingida do mesmo tom, como o aviso. O cinza do trilho some sobre o tingido. No claro, o tom a
+  25% sobre o card; no escuro, a 32%. Ponte: `bg-warning-track` e os outros três.
+- Texto de apoio mais claro nos temas escuros: `--muted-foreground` passa de #8A8F98 para #B4B8BF (escuro) e de
+  #86868B para #AEAEB2 (preto). O claro segue #6B7280.
+- Cor de categoria: `--cat-indigo`, `--cat-rosa`, `--cat-ciano` e `--cat-roxo`, cada um com o `-subtle`. Para as
+  categorias fixas de um módulo (as seções do Contexto, por exemplo). Só no ícone e no quadrado claro atrás dele; nunca
+  em fundo de card, botão ou status. Forte no ícone e o quadrado a 8%, como os steps de Jornadas; fora das cores que já têm significado.
+
+### Mudado
+- `--neutral-50` no escuro passa de #151618 para #1B1C1F, e no preto de #0B0B0C para #121214. Antes ele era igual
+  ao card, e o card cinza do padrão (painel) não aparecia sobre o card branco.
+
 ## [0.7.0] — 2026-12-18
 
 Temas escuros (estudo aprovado pelo Victor em 18/12). O claro não muda em nada.
